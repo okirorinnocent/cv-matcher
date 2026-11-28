@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+database/app.db
+database/uploads/
+engine/*.so
+engine/*.dll
