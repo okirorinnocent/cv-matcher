@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="/jobs" class="text-sm text-stone-500">← All jobs</a>
+<h1 class="text-2xl font-bold mt-1">{{ job.title }}</h1>
+<p class="text-sm text-stone-600">{{ job.company_name }} · {{ job.location }} · {{ job.type }}{% if job.salary %} · {{ job.salary }}{% endif %}</p>
+<div class="bg-white rounded-xl border border-stone-200 p-4 mt-3 text-sm space-y-2">
+  <p>{{ job.description }}</p>
+  <p><b>Required skills:</b> {{ job.skills }}</p>
+  <p><b>Open to:</b> {% for g in groups %}{{ cfg.GROUP_NAMES[g] }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+</div>
+
+{% if user and user.role == 'STUDENT' %}
+  <div class="bg-white rounded-xl border border-stone-200 p-4 mt-3 flex items-center justify-between">
+    <div><div class="text-xs text-stone-500">Your match</div><div class="text-3xl font-extrabold text-emerald-700">{{ score }}%</div></div>
+    {% if applied %}<span class="bg-stone-100 text-stone-600 px-4 py-2 rounded-lg font-semibold">✓ Applied</span>
+    {% else %}<form method="post" action="/jobs/{{ job.id }}/apply"><button class="bg-emerald-600 text-white px-5 py-2 rounded-lg font-semibold">Apply in 1 click</button></form>{% endif %}
+  </div>
+{% elif owner %}
+  <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+    <div class="bg-white rounded-xl border p-3"><div class="text-2xl font-extrabold">{{ job.views }}</div><div class="text-xs">views</div></div>
+    <div class="bg-white rounded-xl border p-3"><div class="text-2xl font-extrabold">{{ apps }}</div><div class="text-xs">applications</div></div>
+    <div class="bg-white rounded-xl border p-3"><div class="text-2xl font-extrabold">{{ matches|length if job.paid else '🔒' }}</div><div class="text-xs">matches</div></div>
+  </div>
+  {% if not job.paid %}
+  <div class="bg-amber-50 border border-amber-300 rounded-xl p-4 mt-3">
+    <p class="font-semibold">Unlock this job: publish it and see your top 50 matched students.</p>
+    <form method="post" action="/company/jobs/{{ job.id }}/pay" class="mt-2">
+      <button class="bg-amber-500 text-white px-4 py-2 rounded-lg font-bold">Simulate Mobile Money Payment UGX {{ '{:,}'.format(cfg.JOB_PRICE_UGX) }}</button></form>
+    <p class="text-xs text-stone-500 mt-1">Demo only - no real money is moved.</p>
+  </div>
+  {% else %}
+  <h2 class="font-bold mt-5">Top matched students</h2>
+  <div class="mt-2 space-y-2">
+  {% for m in matches %}
+    <div class="bg-white rounded-xl border border-stone-200 p-3">
+      <div class="flex justify-between gap-2">
+        <div><div class="font-semibold">{{ loop.index }}. {{ m.name }} {% if m.id in applied_ids %}<span class="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded">applied</span>{% endif %}</div>
+          <div class="text-xs text-stone-500">{{ m.university }} · {{ m.course }} · Year {{ m.year }} · {{ m.location }}</div>
+          <div class="text-xs mt-1">Skills: {{ m.skills|join(', ') }}</div>
+          <div class="text-xs text-emerald-700">Matches job: {{ m.matched|join(', ') or 'none' }}</div></div>
+        <div class="text-right shrink-0"><div class="text-2xl font-extrabold text-emerald-700">{{ m.score }}</div>
+          {% if m.has_cv %}<a class="text-xs underline" href="/cv/{{ m.id }}">Download CV</a>{% else %}<span class="text-xs text-stone-400">no CV</span>{% endif %}</div>
+      </div></div>
+  {% endfor %}</div>
+  {% endif %}
+{% elif not user %}
+  <a href="/login" class="inline-block mt-3 bg-emerald-600 text-white px-4 py-2 rounded-lg">Log in as a student to apply</a>
+{% endif %}
+{% endblock %}

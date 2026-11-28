@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-3">Post a job</h1>
+<form method="post" action="/company/jobs/new" class="bg-white rounded-xl border border-stone-200 p-4 space-y-3 max-w-lg">
+  <input name="title" placeholder="Job title" required class="w-full border rounded-lg px-3 py-2">
+  <textarea name="description" rows="4" placeholder="Description" required class="w-full border rounded-lg px-3 py-2"></textarea>
+  <input name="skills" placeholder="Required skills, comma separated (python, sql, git)" required class="w-full border rounded-lg px-3 py-2">
+  <input name="salary" placeholder="Salary range (e.g. UGX 300,000 - 500,000)" class="w-full border rounded-lg px-3 py-2">
+  <div class="grid grid-cols-2 gap-2">
+    <select name="location" class="border rounded-lg px-3 py-2">{% for l in cfg.JOB_LOCATIONS %}<option>{{ l }}</option>{% endfor %}</select>
+    <select name="type" class="border rounded-lg px-3 py-2">{% for t in cfg.JOB_TYPES %}<option>{{ t }}</option>{% endfor %}</select></div>
+  <fieldset><legend class="text-sm font-semibold mb-1">Which courses fit?</legend>
+    {% for g, n in cfg.GROUP_NAMES.items() %}<label class="flex gap-2 text-sm"><input type="checkbox" name="groups" value="{{ g }}"> {{ n }}</label>{% endfor %}</fieldset>
+  <button class="w-full bg-stone-900 text-white py-2 rounded-lg font-semibold">Save job (then unlock for UGX 200,000)</button>
+</form>
+{% endblock %}

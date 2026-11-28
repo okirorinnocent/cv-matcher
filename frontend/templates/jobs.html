@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold">{% if user and user.role == 'STUDENT' %}Jobs matched for you{% else %}Latest jobs & internships{% endif %}</h1>
+{% if not user %}<p class="text-sm text-stone-500">Log in as a student to see your match scores.</p>{% endif %}
+{% for j in jobs %}
+<a href="/jobs/{{ j.id }}" class="block bg-white rounded-xl border border-stone-200 p-4 mt-3">
+  <div class="flex justify-between gap-3">
+    <div><div class="font-semibold">{{ j.title }}</div>
+      <div class="text-xs text-stone-500">{{ j.company_name }} · {{ j.location }} · {{ j.type }}{% if j.salary %} · {{ j.salary }}{% endif %}</div>
+      <div class="text-xs mt-1 text-stone-600">{{ j.skills }}</div></div>
+    {% if j.score is defined %}<div class="text-right shrink-0"><div class="text-2xl font-extrabold text-emerald-700">{{ j.score }}%</div><div class="text-xs text-stone-500">match</div></div>{% endif %}
+  </div>
+  {% if j.score is defined %}<div class="h-1.5 bg-stone-100 rounded mt-2"><div class="h-1.5 bg-emerald-500 rounded" style="width:{{ j.score }}%"></div></div>{% endif %}
+</a>
+{% else %}<p class="mt-4 text-stone-500">No live jobs yet.</p>{% endfor %}
+{% endblock %}

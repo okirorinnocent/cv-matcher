@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="flex justify-between items-center"><h1 class="text-2xl font-bold">{{ company.name }}</h1>
+  <a href="/company/jobs/new" class="bg-stone-900 text-white px-3 py-2 rounded-lg text-sm font-semibold">+ Post a job</a></div>
+<div class="grid grid-cols-3 gap-2 mt-4 text-center">
+  <div class="bg-white rounded-xl border p-3"><div class="text-2xl font-extrabold">{{ jobs|length }}</div><div class="text-xs">jobs</div></div>
+  <div class="bg-white rounded-xl border p-3"><div class="text-2xl font-extrabold">{{ total_views }}</div><div class="text-xs">views</div></div>
+  <div class="bg-white rounded-xl border p-3"><div class="text-2xl font-extrabold">{{ total_apps }}</div><div class="text-xs">applications</div></div>
+</div>
+{% for j in jobs %}
+<a href="/jobs/{{ j.id }}" class="block bg-white rounded-xl border border-stone-200 p-4 mt-3">
+  <div class="flex justify-between"><div><div class="font-semibold">{{ j.title }}</div><div class="text-xs text-stone-500">{{ j.type }} · {{ j.location }}</div></div>
+    {% if j.paid %}<span class="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded h-fit">LIVE</span>{% else %}<span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded h-fit">UNPAID - tap to unlock</span>{% endif %}</div>
+  <div class="text-xs text-stone-600 mt-2">{{ j.views }} views · {{ j.apps }} applications</div>
+</a>
+{% else %}<p class="mt-4 text-stone-500">No jobs yet. Post your first one.</p>{% endfor %}
+{% endblock %}

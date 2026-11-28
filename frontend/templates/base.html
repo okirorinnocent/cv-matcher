@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CVBridge UG{% endblock %}</title>
+  <!-- Tailwind via CDN for the MVP. For slow internet, V2 = build a tiny purged CSS file (see README). -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased">
+<nav class="bg-white border-b border-stone-200">
+  <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between text-sm">
+    <a href="/" class="font-extrabold text-lg text-emerald-700">CV<span class="text-amber-500">Bridge</span> UG</a>
+    <div class="flex items-center gap-3">
+      <a href="/jobs" class="hover:text-emerald-700">Jobs</a>
+      {% if user and user.role == 'STUDENT' %}<a href="/student" class="hover:text-emerald-700">My CV</a>
+      {% elif user and user.role == 'COMPANY' %}<a href="/company" class="hover:text-emerald-700">Dashboard</a>{% endif %}
+      {% if user %}<a href="/logout" class="text-stone-500">Log out</a>
+      {% else %}<a href="/login" class="hover:text-emerald-700">Log in</a>
+      <a href="/signup/student" class="bg-emerald-600 text-white px-3 py-1.5 rounded-lg">Sign up</a>{% endif %}
+    </div>
+  </div>
+</nav>
+<main class="max-w-4xl mx-auto px-4 py-6">
+  {% if msg %}<div class="mb-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-2 text-sm">{{ msg }}</div>{% endif %}
+  {% if error %}<div class="mb-4 rounded-lg bg-red-50 border border-red-200 text-red-800 px-3 py-2 text-sm">{{ error }}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="text-center text-xs text-stone-400 py-8">CVBridge UG - MVP demo. Payments are simulated.</footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold">Hi {{ s.name.split()[0] }} 👋</h1>
+<p class="text-sm text-stone-600">{{ s.course }} · {{ s.university }} · Year {{ s.year }} · {{ s.location }}</p>
+<p class="text-sm mt-1"><span class="text-stone-500">Skills:</span> {{ s.skills or 'none yet' }}</p>
+
+<section class="bg-white rounded-xl border border-stone-200 p-4 mt-4">
+  <h2 class="font-bold mb-2">1. Upload your CV</h2>
+  <form method="post" action="/student/cv" enctype="multipart/form-data" class="flex flex-col sm:flex-row gap-2">
+    <input type="file" name="file" accept=".pdf,.docx" required class="text-sm">
+    <button class="bg-emerald-600 text-white px-4 py-2 rounded-lg font-semibold">Fix my CV</button>
+  </form>
+  <p class="text-xs text-stone-500 mt-1">PDF or DOCX, max 2 MB.</p>
+</section>
+
+{% if s.cv_fixed %}
+<section class="bg-white rounded-xl border border-stone-200 p-4 mt-4">
+  <h2 class="font-bold mb-2">2. Your CV score</h2>
+  <div class="flex items-center gap-4">
+    <div class="text-center"><div class="text-3xl font-extrabold text-stone-400">{{ s.cv_score }}</div><div class="text-xs">before</div></div>
+    <div class="text-2xl">→</div>
+    <div class="text-center"><div class="text-4xl font-extrabold text-emerald-600">{{ s.cv_score_after }}</div><div class="text-xs">after fixes</div></div>
+  </div>
+  <h3 class="font-semibold mt-3 text-sm">3 tips to improve</h3>
+  <ol class="list-decimal pl-5 text-sm space-y-1">{% for t in tips %}<li>{{ t }}</li>{% endfor %}</ol>
+  {% if changes %}<h3 class="font-semibold mt-3 text-sm">What we changed</h3>
+  <ul class="list-disc pl-5 text-sm text-stone-600">{% for c in changes %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
+</section>
+<section class="mt-4 grid md:grid-cols-2 gap-3">
+  <div class="bg-white rounded-xl border border-stone-200 p-4"><h3 class="font-semibold text-sm mb-2 text-stone-500">BEFORE</h3>
+    <pre class="whitespace-pre-wrap text-xs font-sans">{{ s.cv_text }}</pre></div>
+  <div class="bg-white rounded-xl border-2 border-emerald-500 p-4"><h3 class="font-semibold text-sm mb-2 text-emerald-700">AFTER (fixed)</h3>
+    <pre class="whitespace-pre-wrap text-xs font-sans">{{ s.cv_fixed }}</pre></div>
+</section>
+<p class="text-xs text-stone-500 mt-2">Replace any <b>[ADD: ...]</b> lines with your real details before you apply.</p>
+{% endif %}
+
+<section class="mt-6">
+  <div class="flex justify-between items-end"><h2 class="font-bold">Your best job matches</h2><a href="/jobs" class="text-sm text-emerald-700 underline">See all</a></div>
+  {% for j in matches %}
+  <a href="/jobs/{{ j.id }}" class="block bg-white rounded-xl border border-stone-200 p-3 mt-2">
+    <div class="flex justify-between"><div><div class="font-semibold">{{ j.title }}</div><div class="text-xs text-stone-500">{{ j.company_name }} · {{ j.location }} · {{ j.type }}</div></div>
+    <div class="text-emerald-700 font-extrabold">{{ j.score }}%</div></div>
+  </a>
+  {% else %}<p class="text-sm text-stone-500 mt-2">No live jobs yet.</p>{% endfor %}
+</section>
+{% endblock %}

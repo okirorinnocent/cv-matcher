@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-1">Student sign up <span class="text-emerald-600 text-base">(free)</span></h1>
+<form method="post" action="/signup/student" class="bg-white rounded-xl border border-stone-200 p-4 space-y-3 max-w-md mt-3">
+  <input name="name" placeholder="Full name" required class="w-full border rounded-lg px-3 py-2">
+  <input name="email" type="email" placeholder="Email" required class="w-full border rounded-lg px-3 py-2">
+  <input name="password" type="password" minlength="6" placeholder="Password (min 6 characters)" required class="w-full border rounded-lg px-3 py-2">
+  <select name="university" class="w-full border rounded-lg px-3 py-2">{% for u in cfg.UNIVERSITIES %}<option>{{ u }}</option>{% endfor %}</select>
+  <select name="course" class="w-full border rounded-lg px-3 py-2">{% for c in cfg.COURSES %}<option>{{ c }}</option>{% endfor %}</select>
+  <select name="year" class="w-full border rounded-lg px-3 py-2">{% for y in [1,2,3,4,5] %}<option value="{{ y }}">Year {{ y }}</option>{% endfor %}</select>
+  <input name="skills" placeholder="Skills, comma separated (python, excel, canva)" class="w-full border rounded-lg px-3 py-2">
+  <select name="location" class="w-full border rounded-lg px-3 py-2">{% for l in cfg.LOCATIONS %}<option>{{ l }}</option>{% endfor %}</select>
+  <button class="w-full bg-emerald-600 text-white py-2 rounded-lg font-semibold">Create account</button>
+</form>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="py-6">
+  <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight">Fix your CV.<br><span class="text-emerald-700">Get matched to real jobs in Kampala.</span></h1>
+  <p class="mt-3 text-stone-600">Every year thousands of Ugandan students graduate with weak CVs, and companies can't find good juniors. We fix both.</p>
+</section>
+<section class="grid sm:grid-cols-2 gap-4">
+  <div class="bg-white rounded-xl border-2 border-emerald-600 p-5">
+    <div class="text-xs font-bold text-emerald-700 uppercase">For students</div>
+    <div class="text-3xl font-extrabold mt-1">100% FREE</div>
+    <ul class="mt-3 space-y-1 text-sm text-stone-700 list-disc pl-5">
+      <li>Upload your CV (PDF or Word)</li><li>Get it fixed + a score out of 100</li>
+      <li>See jobs & internships ranked for you</li><li>Apply in one click</li></ul>
+    <a href="/signup/student" class="mt-4 inline-block bg-emerald-600 text-white px-4 py-2 rounded-lg font-semibold">I'm a student</a>
+  </div>
+  <div class="bg-white rounded-xl border border-stone-300 p-5">
+    <div class="text-xs font-bold text-amber-600 uppercase">For companies</div>
+    <div class="text-3xl font-extrabold mt-1">UGX 200,000 <span class="text-base font-medium text-stone-500">per job</span></div>
+    <ul class="mt-3 space-y-1 text-sm text-stone-700 list-disc pl-5">
+      <li>Post a job in 2 minutes</li><li>See your top 50 matched students instantly</li>
+      <li>Download their CVs</li><li>Pay with Mobile Money</li></ul>
+    <a href="/signup/company" class="mt-4 inline-block bg-stone-900 text-white px-4 py-2 rounded-lg font-semibold">I'm hiring</a>
+  </div>
+</section>
+<section class="mt-8 text-sm text-stone-600">
+  <h2 class="font-bold text-stone-900 mb-2">How matching works</h2>
+  <p>Score out of 100 = 40% skills + 30% course + 20% location + 10% year/experience. Computed by a fast C engine, so 10,000 students are ranked in milliseconds.</p>
+</section>
+{% endblock %}
