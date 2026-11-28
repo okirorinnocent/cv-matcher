@@ -3,8 +3,9 @@ import hashlib, hmac, os, sqlite3
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
-DB_PATH = BASE / "database" / "app.db"
-UPLOAD_DIR = BASE / "database" / "uploads"
+DATA_DIR = Path(os.environ.get("DATA_DIR", BASE / "database"))   # set DATA_DIR=/data on the server
+DB_PATH = DATA_DIR / "app.db"
+UPLOAD_DIR = DATA_DIR / "uploads"
 SCHEMA = BASE / "database" / "schema.sql"
 
 
@@ -17,6 +18,7 @@ def connect():
 
 
 def init_db():
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     conn = connect()
     conn.executescript(SCHEMA.read_text())
